@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: infallible-payne-204823e5b8-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: infallible-payne-204823e5b8
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

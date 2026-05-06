@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: infallible-payne-204823e5b8-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-8365e7-coll-e194c93a7c53429eaf13c991c50f0d5b/ # e.g. /infallible-naveen-... infallible-payne-204823e5b8/
+  scaleTargetRef:
+    name: infallible-payne-204823e5b8-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: infallible-payne-204823e5b8-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
